@@ -1,12 +1,12 @@
 'use client';
-import {useState} from 'react';
+import {useState, type ReactNode} from 'react';
 import {motion,AnimatePresence} from 'framer-motion';
 import {ArrowUpRight,ArrowDownRight,BarChart3,Database,FileSpreadsheet,Download,Mail,Linkedin,Github,MapPin,ChevronDown,ExternalLink,Menu,X,Check,Sparkles} from 'lucide-react';
 const nav=['About','Experience','Work','Toolkit','Contact'];
 const projects=[{n:'01',type:'POWER BI · DATA EXPLORATION',title:'Spotify listening patterns',sub:'What makes a track travel?',desc:'Explore track popularity, artist performance and audio characteristics—turning a music dataset into a visual story.',tags:['Power BI','Excel','DAX'],url:'https://github.com/Rushi-Unge/Spotify-Data-Analysis-',art:'spotify'},{n:'02',type:'SQL · BUSINESS INTELLIGENCE',title:'Pizza sales intelligence',sub:'The numbers behind every slice.',desc:'Examine order behaviour, revenue patterns and product performance with an emphasis on useful business questions.',tags:['SQL','Power BI','Analysis'],url:'https://github.com/Rushi-Unge/Python-Analysis',art:'pizza'}];
 const groups=[{name:'Analyze & report',icon:BarChart3,tags:['Power BI','Microsoft Excel','PivotTables','XLOOKUP / VLOOKUP','DAX','Data validation','Data reconciliation']},{name:'Query & build',icon:Database,tags:['SQL','MySQL','Python','MongoDB','SQLite3','JavaScript','Node.js']},{name:'Work with people',icon:FileSpreadsheet,tags:['Stakeholder communication','ITSM','Audit support','Documentation','Cross-functional work','Training & onboarding']}];
-function Reveal({children,className=''}){return <motion.div className={className} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}>{children}</motion.div>}
-function Head({n,label,title,em}){return <div className="section-head"><div className="kicker"><b>{n}</b><i/>{label}</div><h2>{title}<em>{em}</em></h2></div>}
+function Reveal({children,className=''}:{children:ReactNode;className?:string}){return <motion.div className={className} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}>{children}</motion.div>}
+function Head({n,label,title,em}:{n:string;label:string;title:string;em:string}){return <div className="section-head"><div className="kicker"><b>{n}</b><i/>{label}</div><h2>{title}<em>{em}</em></h2></div>}
 function Art({type}){return <div className={'art '+type}><small>DATA STORY / VISUAL STUDY</small>{type==='spotify'?<><div className="vinyl">♫</div><div className="rings"/></>:<><h3>Every order<br/><em>has a story.</em></h3><div className="donut">SALES<br/>MIX</div><div className="bars">{[32,54,42,76,61,92,72,85,49,68].map((x,i)=><i key={i} style={{height:x+'%'}}/>)}</div></>}<span>ANALYZE → VISUALIZE → DECIDE</span></div>}
 export default function Home(){
  const [menu,setMenu]=useState(false),[open,setOpen]=useState(0),[skill,setSkill]=useState(0);
