@@ -1,7 +1,7 @@
 'use client';
 import {useState, type ReactNode} from 'react';
 import {motion,AnimatePresence} from 'framer-motion';
-import {ArrowUpRight,ArrowDownRight,BarChart3,Database,FileSpreadsheet,Download,Mail,Linkedin,Github,MapPin,ChevronDown,ExternalLink,Menu,X,Check,Sparkles} from 'lucide-react';
+import {ArrowUpRight,ArrowDownRight,BarChart3,Database,FileSpreadsheet,Download,Mail,Linkedin,Github,MapPin,ChevronDown,ExternalLink,Menu,X,Check} from 'lucide-react';
 const nav=['About','Experience','Work','Toolkit','Contact'];
 const projects=[{n:'01',type:'POWER BI · DATA EXPLORATION',title:'Spotify listening patterns',sub:'What makes a track travel?',desc:'Explore track popularity, artist performance and audio characteristics—turning a music dataset into a visual story.',tags:['Power BI','Excel','DAX'],url:'https://github.com/Rushi-Unge/Spotify-Data-Analysis-',art:'spotify'},{n:'02',type:'SQL · BUSINESS INTELLIGENCE',title:'Pizza sales intelligence',sub:'The numbers behind every slice.',desc:'Examine order behaviour, revenue patterns and product performance with an emphasis on useful business questions.',tags:['SQL','Power BI','Analysis'],url:'https://github.com/Rushi-Unge/Python-Analysis',art:'pizza'}];
 const groups=[{name:'Analyze & report',icon:BarChart3,tags:['Power BI','Microsoft Excel','PivotTables','XLOOKUP / VLOOKUP','DAX','Data validation','Data reconciliation']},{name:'Query & build',icon:Database,tags:['SQL','MySQL','Python','MongoDB','SQLite3','JavaScript','Node.js']},{name:'Work with people',icon:FileSpreadsheet,tags:['Stakeholder communication','ITSM','Audit support','Documentation','Cross-functional work','Training & onboarding']}];
